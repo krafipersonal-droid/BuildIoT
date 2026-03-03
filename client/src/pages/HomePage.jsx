@@ -20,12 +20,7 @@ const HomePage = () => {
 
     return (
         <div className="homepage">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h2>Latest Products</h2>
-                <Link to="/admin" className="view-btn" style={{ backgroundColor: '#27ae60' }}>
-                    Admin Panel
-                </Link>
-            </div>
+            <h2>Latest Products</h2>
             <div className="product-list">
                 {products.length === 0 ? (
                     <p>No products available.</p>

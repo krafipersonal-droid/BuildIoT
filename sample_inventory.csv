@@ -1,0 +1,6 @@
+Part Name,SKU,Price,Stock Quantity,Description,Image URL
+Microcontroller ESP32,ESP-32-REV1,8.50,150,Dual-core Wi-Fi/Bluetooth MCU.,https://via.placeholder.com/300?text=ESP32
+Resistor 10k Ohm,RES-10K-025W,0.05,1000,10k Ohm 1/4 Watt resistor.,https://via.placeholder.com/300?text=10k+Resistor
+Capacitor 100uF,CAP-100UF-16V,0.25,500,100uF 16V electrolytic capacitor.,https://via.placeholder.com/300?text=100uF+Capacitor
+LED Red 5mm,LED-RED-5MM,0.10,2000,Standard 5mm Red LED.,https://via.placeholder.com/300?text=Red+LED
+Breadboard 830 Tie Points,BRD-830-TIE,4.99,50,Standard 830 point solderless breadboard.,https://via.placeholder.com/300?text=Breadboard

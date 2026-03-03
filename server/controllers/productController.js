@@ -33,12 +33,13 @@ export const getProductById = async (req, res) => {
 // @access  Public
 export const uploadProductsFromExcel = async (req, res) => {
     try {
-        if (!req.file) {
+        if (!req.files || !req.files.file) {
             return res.status(400).json({ message: 'No Excel file uploaded' });
         }
 
-        // Read the uploaded file buffer
-        const workbook = xlsx.read(req.file.buffer, { type: 'buffer' });
+        // Read the uploaded file buffer from express-fileupload
+        const excelFile = req.files.file;
+        const workbook = xlsx.read(excelFile.data, { type: 'buffer' });
 
         // Choose the first sheet
         const sheetName = workbook.SheetNames[0];
@@ -47,13 +48,13 @@ export const uploadProductsFromExcel = async (req, res) => {
         // Convert to JSON
         const data = xlsx.utils.sheet_to_json(worksheet);
 
-        // Map the excel sheet columns to the Product schema
+        // Map the excel sheet columns strictly based on structured guidelines
         const newProductsItems = data.map((item) => ({
-            name: item.name || item.Name || 'Unnamed Product',
-            price: Number(item.price || item.Price) || 0,
-            description: item.description || item.Description || 'No description provided.',
-            countInStock: Number(item.countInStock || item.Stock || item.Quantity) || 0,
-            imageUrl: item.imageUrl || item.ImageUrl || item.Image || 'https://via.placeholder.com/300',
+            name: item['Part Name'] || item.name || item.Name || 'Unnamed Product',
+            price: Number(item['Price'] || item.price) || 0,
+            description: item['Description'] || item.description || `A new product: ${item['Part Name'] || item.name}`,
+            countInStock: Number(item['Stock Quantity'] || item['Quantity'] || item.countInStock) || 0,
+            imageUrl: item['Image URL'] || item.imageUrl || 'https://via.placeholder.com/300',
         }));
 
         if (newProductsItems.length === 0) {

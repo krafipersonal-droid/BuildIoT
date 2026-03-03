@@ -5,14 +5,15 @@ import Order from '../models/Order.js';
 // @access  Public
 export const getSalesData = async (req, res) => {
     try {
-        const date = new Date();
-        const startOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-        const endOfMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0, 23, 59, 59, 999);
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setDate(startDate.getDate() - 30);
+        startDate.setHours(0, 0, 0, 0);
 
         const orders = await Order.find({
             createdAt: {
-                $gte: startOfMonth,
-                $lt: endOfMonth,
+                $gte: startDate,
+                $lte: endDate,
             },
         });
 
